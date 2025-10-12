@@ -62,21 +62,21 @@ io.on("connection", (socket) => {
     }
   });
   // Sửa lại phần typing events
-socket.on("typing", (data) => {
-  const { to, from } = data;
-  const receiverSocketId = getOnlineUsers().get(to); // to là userId/sellerId nhận
-  if (receiverSocketId) {
-    io.to(receiverSocketId).emit("typing", { from, to }); // Dùng io.to thay vì socket.to
-  }
-});
+  socket.on("typing", (data) => {
+    const { to, from } = data;
+    const receiverSocketId = getOnlineUsers().get(to); // to là userId/sellerId nhận
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("typing", { from, to }); // Dùng io.to thay vì socket.to
+    }
+  });
 
-socket.on("stop-typing", (data) => {
-  const { to, from } = data;
-  const receiverSocketId = getOnlineUsers().get(to);
-  if (receiverSocketId) {
-    io.to(receiverSocketId).emit("stop-typing", { from, to });
-  }
-});
+  socket.on("stop-typing", (data) => {
+    const { to, from } = data;
+    const receiverSocketId = getOnlineUsers().get(to);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("stop-typing", { from, to });
+    }
+  });
 
   // Ngắt kết nối
   socket.on("disconnect", () => {
@@ -89,7 +89,7 @@ socket.on("stop-typing", (data) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5000;
 
 server.listen(PORT, "0.0.0.0", () =>
   console.log(`🚀 Server chạy trên cổng ${PORT}`)
