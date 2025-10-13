@@ -30,7 +30,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 
-app.use("/api/messages", messageRoutes);
+app.use("/messages", messageRoutes);
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
