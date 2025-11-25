@@ -18,11 +18,19 @@ dotenv.config();
 connectDB();
 
 const app = express();
+const ALLOWED_ORIGINS = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://shoppingiuh.id.vn",
+  "https://admin.shoppingiuh.id.vn",
+  "https://shopping-fe.pages.dev", // nếu FE Pages dùng domain này thì giữ, không thì xoá
+];
 // app.use(cors());/
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:3000"],
+    origin: ALLOWED_ORIGINS,
     methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: false,
   })
 );
 
@@ -33,9 +41,11 @@ app.use(morgan("dev"));
 app.use("/messages", messageRoutes);
 const server = http.createServer(app);
 const io = new Server(server, {
+  path: "/socket.io", // 👈 THÊM DÒNG NÀY
   cors: {
-    origin: ["http://localhost:5173", "http://localhost:3000"], // Chỉnh lạ'i nếu cần (ví dụ: 'http://localhost:3000')
+    origin: ALLOWED_ORIGINS, // 👈 DÙNG CHUNG LIST BÊN TRÊN
     methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: false,
   },
 });
 setSocketIO(io);
